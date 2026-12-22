@@ -7,6 +7,23 @@ tags:
 license: mit
 ---
 
+## Mirror note: rebuild the split files first
+
+This is a mirror of https://huggingface.co/BAAI/bge-m3. GitHub does not accept files over 100 MB, so two files are stored as 24 MiB pieces, in folders named after the original file:
+
+- `pytorch_model.bin/` (2,271,145,830 bytes when joined)
+- `onnx/model.onnx_data/` (2,266,820,608 bytes when joined, only needed for ONNX)
+
+After cloning, run:
+
+```bash
+sh rebuild.sh
+```
+
+It joins the pieces, checks them against `SHA256SUMS`, and puts each file where the model expects it. To rebuild only the PyTorch weights, run `sh rebuild.sh pytorch_model.bin`. The rest of this file is the original model card.
+
+---
+
 For more details please refer to our github repo: https://github.com/FlagOpen/FlagEmbedding
 
 # BGE-M3 ([paper](https://arxiv.org/pdf/2402.03216.pdf), [code](https://github.com/FlagOpen/FlagEmbedding/tree/master/FlagEmbedding/BGE_M3))
